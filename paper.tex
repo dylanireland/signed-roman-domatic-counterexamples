@@ -1,0 +1,498 @@
+% Counterexamples to conjectures of Volkmann on signed Roman k-domatic numbers. Dylan Ireland, December 2026.
+% One file: the figures are TikZ and the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counterexamples to conjectures of Volkmann on signed Roman k-domatic numbers}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\co}[1]{\overline{#1}}
+\newcommand{\dR}{d^{\,k}_{sR}}
+\newcommand{\dT}{d^{\,k}_{stR}}
+\newcommand{\dW}{d^{\,k}_{wsR}}
+\newcommand{\Nin}{N^-}
+\newcommand{\Z}{\mathbb{Z}}
+
+\tikzset{vtx/.style={circle, draw, fill=white, inner sep=0pt, minimum size=5.4mm, font=\scriptsize}}
+
+\title[Signed Roman domatic numbers]{Counterexamples to conjectures of Volkmann on signed Roman $k$-domatic numbers}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C69, 05C20}
+\keywords{signed Roman domination, domatic number, Nordhaus-Gaddum inequality, complement, regular graph, digraph, counterexample}
+
+\begin{document}
+
+\begin{abstract}
+A signed Roman $k$-dominating function of a graph gives every vertex a value in $\{-1,1,2\}$ such that the sum over every closed
+neighborhood is at least $k$ and every vertex with value $-1$ has a neighbor with value $2$. The signed Roman $k$-domatic number is the
+largest number of different functions of this kind whose sum is at most $k$ at every vertex. Volkmann proved that the numbers of a graph
+with $n$ vertices and of its complement add up to at most $n+1$ if both minimum degrees are at least $k-1$, and conjectured in 2015 that
+$n+1$ can be replaced by $n$ if $k\ge3$. We show that this is true if and only if $k$ is a power of $2$. In 2017 he stated a similar
+conjecture for open neighborhoods, and we show that it is false for every $k$ in its range. The counterexamples are powers of cycles and
+their complements. We also describe a graph with $13$ vertices that refutes both conjectures and two others of Volkmann on regular
+digraphs, one of which was disproved before by Wang. All examples can be checked by hand.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Definitions}
+
+Graphs and digraphs in this paper are finite, without loops and without multiple edges or arcs. A digraph may contain both arcs $(u,v)$ and
+$(v,u)$. For a vertex $v$ of a graph $G$ let $N_G(v)$ be the set of its neighbors and $N_G[v]=N_G(v)\cup\{v\}$. We write $\delta(G)$ for the
+minimum degree and $\co G$ for the complement, and $n$ is always the number of vertices.
+
+Let $k\ge1$ be an integer. A \emph{signed Roman $k$-dominating function} of $G$ is a function $f:V(G)\to\{-1,1,2\}$ such that
+\begin{enumerate}
+\item[(i)] $\sum_{u\in N_G[v]}f(u)\ge k$ for every vertex $v$,
+\item[(ii)] every vertex $u$ with $f(u)=-1$ has a neighbor $w$ with $f(w)=2$.
+\end{enumerate}
+Different functions $f_1,\dots,f_d$ of this kind form a \emph{family} if $f_1(v)+\dots+f_d(v)\le k$ for every vertex $v$. The largest possible
+$d$ is the \emph{signed Roman $k$-domatic number} $\dR(G)$, see \cite{V15}, and \cite{SV} for $k=1$.
+
+There are three variants. For the \emph{signed total Roman $k$-domatic number} $\dT(G)$ the open neighborhood $N_G(v)$ takes the place of
+$N_G[v]$ in (i), see \cite{V17}. For a digraph $D$ let $\Nin_D(v)$ be the set of the in-neighbors of $v$ and $\Nin_D[v]=\Nin_D(v)\cup\{v\}$. The number
+$\dR(D)$ is defined with $\Nin_D[v]$ in (i) and with an in-neighbor $w$ of $u$ in (ii), see \cite{V16}. If (ii) is left out, the functions are
+called \emph{weak}, and the largest size of a family is $\dW(D)$, see \cite{V24}. So $\dR(D)\le\dW(D)$. The complement $\co D$ contains the arc
+$(u,v)$ with $u\ne v$ if and only if $D$ does not. We write $\delta^-(D)$ for the minimum in-degree, and $D$ is \emph{regular} of degree $\delta$ if all
+in-degrees and all out-degrees are $\delta$. A graph $G$ can be read as the digraph $G^*$ in which every edge is replaced by two opposite arcs.
+Then $\dR(G^*)=\dR(G)$ and $\co{G^*}=(\co G)^*$.
+
+\begin{example}\label{ex:triangle}
+Let $G$ be the triangle and $k=2$. The three functions with the values $(-1,2,1)$, $(1,-1,2)$ and $(2,1,-1)$ have the sum $2$ on the only closed
+neighborhood, and the vertex with value $-1$ is always adjacent to the one with value $2$. At every vertex the three functions add up to
+$-1+1+2=2$. So they form a family, and $d^{\,2}_{sR}(G)\ge3$. By \eqref{eq:upper} below there is equality.
+\end{example}
+
+\subsection{The conjectures}
+
+Let $f_1,\dots,f_d$ be a family for $\dR(G)$, and let $v$ be a vertex of degree $\delta(G)$. All values $f_i(u)$ with $u\in N_G[v]$ together add up to at least
+$dk$ by (i), and to at most $k(\delta(G)+1)$ because the functions form a family. This gives the first of the bounds
+\begin{equation}\label{eq:upper}
+  \dR(G)\le\delta(G)+1,\qquad \dT(G)\le\delta(G),\qquad \dR(D)\le\dW(D)\le\delta^-(D)+1,
+\end{equation}
+and the others follow in the same way \cite{V15,V17,V16,V24}. Since $\delta(G)+\delta(\co G)\le n-1$, the numbers of $G$ and $\co G$ add up to at most
+$n+1$, and to at most $n-1$ in the total version. The same argument gives $n+1$ for digraphs. Volkmann conjectured that these bounds are never
+attained in the ranges of Table~\ref{tab:conj}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{clccccl}
+\toprule
+ & numbers & $k$ & degrees & proved & conjectured & source\\
+\midrule
+(A) & $\dR$, graphs & $\ge3$ & $\ge k-1$ & $\le n+1$ & $\le n$ & \cite{V15}\\
+(B) & $\dT$, graphs & $\ge2$ & $\ge k$ & $\le n-1$ & $\le n-2$ & \cite[Conj.~19]{V17}\\
+(C) & $\dR$, regular digraphs & $\ge2$ & $\ge k-1$ & $\le n+1$ & $\le n$ & \cite[Conj.~3.6]{V16}\\
+(D) & $\dW$, regular digraphs & $\ge3$ & $\ge\frac k2-1$ & $\le n+1$ & $\le n$ & \cite[Conj.~1]{V24}\\
+\bottomrule
+\end{tabular}
+\caption{The four conjectures on the sum of the numbers of a graph or digraph with $n$ vertices and of its complement. The column of degrees gives the condition on
+the minimum degrees of both. In the surveys these are Conjectures 70, 73 and 123 of \cite{S1} and Conjecture 93 of \cite{S2}.}
+\label{tab:conj}
+\end{table}
+
+The paper \cite{V15} was not available to us. We quote (A) and the results of \cite{V15} from the survey \cite{S1} by Chellali, Jafari Rad,
+Sheikholeslami and Volkmann. Its continuation \cite{S2} of 2026 repeats (D) and does not mention (A), (B) and (C). It reports that two other
+conjectures from \cite{S1}, on Italian domatic numbers, were disproved by Lyle \cite{Lyle}.
+
+The following was known. For $k=1$ the graphs and regular digraphs that attain the bounds have been determined \cite{SV,V17,V16,V24}. For $k=2$
+the inequality in (A) is true \cite[Theorem 68]{S1}. Among the regular digraphs only the complete ones and their complements attain the bound for the weak
+numbers with $k=2$, except possibly if $D$ or $\co D$ is regular of degree $2$ with $6$ vertices or of degree $5$ with $15$ vertices
+\cite[Theorem 14]{V24}. For every fixed $k$ in Table~\ref{tab:conj} at most finitely many graphs or regular digraphs attain the bound
+\cite[Theorem 69]{S1}, \cite[Theorem 18]{V17}, \cite[Theorem 3.4]{V16}, \cite[Theorem 15]{V24}. A recent paper on the total numbers of complete
+multipartite graphs \cite{KVW} is about $k=1$ and does not treat complements.
+
+Conjecture (C) is no longer open. Wang \cite{W} disproved it in December 2026 for every $k\ge2$. His digraphs have $4k-2$ vertices, and the numbers of the digraph and
+of its complement are $2k-1$ and $2k$. For $k=2$ he also shows that $6$ is the smallest possible order.
+
+\begin{remark}\label{rem:weak}
+Wang's digraphs also refute (D) for every $k\ge3$, which he does not mention. They and their complements attain the bounds in \eqref{eq:upper}. So their weak numbers
+are $2k-1$ and $2k$ too, and the sum is $n+1$. The graph with $13$ vertices in Section~\ref{sec:one} refutes (C) and (D) for $k=7$. Wang's digraph with $6$ vertices is
+regular of degree $2$, so the first exception in the result for $k=2$ above cannot be removed.
+\end{remark}
+
+\subsection{Results}
+
+The new results of this paper are about (A) and (B).
+
+\begin{theorem}\label{thm:main}
+Conjecture (A) is true for a given $k\ge3$ if and only if $k$ is a power of $2$. Conjecture (B) is false for every $k\ge2$.
+\end{theorem}
+
+We know of no earlier proof or disproof of (A) or (B) for any $k$ in their ranges.
+Table~\ref{tab:examples} lists the counterexamples. All of them attain the proved bound, so Volkmann's bounds are best possible for these $k$. The
+theorem follows from Theorems~\ref{thm:cycles}, \ref{thm:total} and~\ref{thm:powers}. Theorem~\ref{thm:thirteen} gives smaller examples for many $k$, and one graph that
+refutes all four conjectures.
+
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{cllccc}
+\toprule
+ & $k$ & example & $n$ & the two numbers & Theorem\\
+\midrule
+(A) & odd, $\ge7$ & $G_{(k-1)/2}$ & $2k-1$ & $k$ and $k$ & \ref{thm:thirteen}\\
+(A) & no power of $2$ & $C_n^h$ & see Table~\ref{tab:cycles} & $2h+1$ and $n-2h$ & \ref{thm:cycles}\\
+(B) & even, $\ge6$ & $G_{k/2}$ & $2k+1$ & $k$ and $k$ & \ref{thm:thirteen}\\
+(B) & even & $B_{k+2}$ & $(k+1)(k+2)$ & $k+1$ and $k(k+2)$ & \ref{thm:total}\\
+(B) & odd & $B_{k+1}\cup K_{k+1}$ & $(k+1)^2$ & $k$ and $k(k+1)$ & \ref{thm:total}\\
+\bottomrule
+\end{tabular}
+\caption{The counterexamples to (A) and (B), and the numbers for the graph and for its complement. The graphs $G_a$ are defined in Section~\ref{sec:one}, the powers $C_n^h$
+of cycles and the graphs $B_N$ in Section~\ref{sec:cycles}, and $\cup$ stands for a disjoint union.}
+\label{tab:examples}
+\end{table}
+
+\section{One graph against all four conjectures}\label{sec:one}
+
+Let $a\ge3$. The graph $G_a$ has $4a+1$ vertices: a vertex $r$ and four sets $T,F,S,U$ of $a$ vertices each. It is a blow-up of the $5$-cycle
+$r,T,F,S,U$. Two vertices in consecutive parts of this cycle are adjacent (this includes $U$ and $r$), and two vertices in different parts
+that are not consecutive are not adjacent. The vertices of $T$ are pairwise adjacent, and so are those of $U$. There are no edges inside $F$ and
+inside $S$. Figure~\ref{fig:graph} shows $G_3$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \node[vtx] (r) at (90:2.3) {$r$};
+  \foreach \i/\d in {1/1.5,2/2.3,3/3.1} {
+    \node[vtx,fill=black!18] (t\i) at (162:\d) {$t_{\i}$};
+    \node[vtx] (f\i) at (234:\d) {$f_{\i}$};
+    \node[vtx] (s\i) at (306:\d) {$s_{\i}$};
+    \node[vtx,fill=black!18] (u\i) at (18:\d) {$u_{\i}$};
+  }
+  \foreach \i in {1,2,3} {
+    \draw (r)--(t\i) (r)--(u\i);
+    \foreach \j in {1,2,3} \draw (t\i)--(f\j) (f\i)--(s\j) (s\i)--(u\j);
+  }
+  \draw (t1)--(t2) (t2)--(t3) (t1) to[bend right=60] (t3);
+  \draw (u1)--(u2) (u2)--(u3) (u1) to[bend left=60] (u3);
+  \node at (162:3.8) {$T$};
+  \node at (234:3.8) {$F$};
+  \node at (306:3.8) {$S$};
+  \node at (18:3.8) {$U$};
+  \begin{scope}[xshift=6.6cm,yshift=-0.3cm]
+    \node[vtx] (cr) at (90:1.5) {$r$};
+    \node[vtx,fill=black!18] (cf) at (162:1.5) {$F$};
+    \node[vtx] (cu) at (234:1.5) {$U$};
+    \node[vtx] (ct) at (306:1.5) {$T$};
+    \node[vtx,fill=black!18] (cs) at (18:1.5) {$S$};
+    \draw[very thick] (cr)--(cf)--(cu)--(ct)--(cs)--(cr);
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the graph $G_3$ with $13$ vertices. Right: the parts of the complement of $G_a$. Parts that are joined by a line are completely
+joined. Inside the grey parts all vertices are adjacent, inside the white parts none.}
+\label{fig:graph}
+\end{figure}
+
+In the complement the parts form the $5$-cycle $r,F,U,T,S$, and now the vertices of $F$ and those of $S$ are pairwise adjacent. So $r\mapsto r$, $T\to F$,
+$F\to U$, $U\to S$, $S\to T$ gives an isomorphism from $G_a$ to $\co{G_a}$. The neighborhoods in $G=G_a$ are
+\begin{equation}\label{eq:nbh}
+\begin{gathered}
+  N_G(r)=T\cup U,\qquad N_G(f)=T\cup S,\qquad N_G(s)=F\cup U,\\
+  N_G(t)=\{r\}\cup(T\setminus\{t\})\cup F,\qquad N_G(u)=\{r\}\cup(U\setminus\{u\})\cup S
+\end{gathered}
+\end{equation}
+for $t\in T$, $f\in F$, $s\in S$ and $u\in U$. They have $2a$ elements, so $G_a$ and $\co{G_a}$ are regular of degree $2a$.
+
+\begin{theorem}\label{thm:thirteen}
+Let $a\ge3$ and $G=G_a$. If $k=2a+1$, then $\dR(G)=\dR(\co G)=k$. If $k=2a$, then $\dT(G)=\dT(\co G)=k$.
+\end{theorem}
+
+\begin{proof}
+For $1\le i\le a$ let $c_i$ be the vector of length $a$ with the entry $-1$ at place $i$, the entries $2$ at the places $i+1$ and $i+2$ (modulo $a$), and
+the entry $1$ at the other $a-3$ places. The entries of $c_i$ add up to $a$. At every place one of the vectors $c_1,\dots,c_a$ has the entry $-1$ and two have
+the entry $2$. So $c_1+\dots+c_a=(a,\dots,a)$.
+
+Let $k=2a+1$. Let $f_{ij}$ be the function with the values $c_i$ on $T$, the values $c_j$ on $U$, and $1$ at all other vertices. Every closed neighborhood
+of $G$ has $k$ elements. By \eqref{eq:nbh} it contains all of $T$ or nothing of $T$, and the same is true for $U$. The values on $T$ add up to $a=|T|$ and
+those on $U$ to $a=|U|$. So $f_{ij}$ has the sum $k$ on every closed neighborhood. A vertex with value $-1$ lies in $T$ or in $U$, and it is adjacent to the
+vertices with value $2$ in the same part. Now take the constant function $1$ and the $2a$ functions
+\begin{equation}\label{eq:list}
+  f_{11},f_{22},\dots,f_{aa},\ f_{12},f_{23},\dots,f_{a-1,a},f_{a1}.
+\end{equation}
+They are different, and every index occurs twice as a first and twice as a second index. So at every vertex they add up to $1+2a=k$. Hence they form a
+family, and $\dR(G)\ge k=\delta(G)+1$. By \eqref{eq:upper} there is equality.
+
+Let $k=2a$. Now let $f_{ij}$ have the values $c_i$ on $F$ and $c_j$ on $S$, and $1$ elsewhere. Every open neighborhood has $k$ elements, and it contains
+all of $F$ or nothing of $F$, and all of $S$ or nothing of $S$. So $f_{ij}$ has the sum $k$ on every open neighborhood. A vertex of $F$ with value $-1$ is
+adjacent to all vertices of $S$, and one of them has the value $2$. The same is true with $F$ and $S$ exchanged. So the functions \eqref{eq:list} form a
+family, and $\dT(G)\ge k=\delta(G)$. Again there is equality. In both cases $\co G$ is isomorphic to $G$.
+\end{proof}
+
+The sum is $n+1$ for $k=2a+1$ and $n-1$ for $k=2a$. So $G_a$ refutes (A) for $k=2a+1$ and (B) for $k=2a$, and as a digraph it refutes (C) and (D) for
+$k=2a+1$. For $a=3$ this is one graph with $13$ vertices against all four conjectures, and Table~\ref{tab:functions} shows its functions. For (A), (B) and (C) and these $k$ the
+order of $G_a$ is the smallest possible one: if both minimum degrees are at least $k-1$, then $n-1\ge2(k-1)$, and if they are at least $k$, then $n-1\ge2k$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{crrrrrrrrc}
+\toprule
+ & $p_1$ & $p_2$ & $p_3$ & $\quad$ & $q_1$ & $q_2$ & $q_3$ & $\quad$ & every other vertex\\
+\midrule
+constant & $1$ & $1$ & $1$ & & $1$ & $1$ & $1$ & & $1$\\
+$f_{11}$ & $-1$ & $2$ & $2$ & & $-1$ & $2$ & $2$ & & $1$\\
+$f_{22}$ & $2$ & $-1$ & $2$ & & $2$ & $-1$ & $2$ & & $1$\\
+$f_{33}$ & $2$ & $2$ & $-1$ & & $2$ & $2$ & $-1$ & & $1$\\
+$f_{12}$ & $-1$ & $2$ & $2$ & & $2$ & $-1$ & $2$ & & $1$\\
+$f_{23}$ & $2$ & $-1$ & $2$ & & $2$ & $2$ & $-1$ & & $1$\\
+$f_{31}$ & $2$ & $2$ & $-1$ & & $-1$ & $2$ & $2$ & & $1$\\
+\bottomrule
+\end{tabular}
+\caption{The functions for $G_3$. For $\dR$ and $k=7$ take all rows, with $p_i=t_i$, $q_i=u_i$ in $G_3$ and $p_i=f_i$, $q_i=s_i$ in $\co{G_3}$. For $\dT$ and
+$k=6$ leave out the first row, and take $p_i=f_i$, $q_i=s_i$ in $G_3$ and $p_i=t_i$, $q_i=u_i$ in $\co{G_3}$.}
+\label{tab:functions}
+\end{table}
+
+\section{Powers of cycles}\label{sec:cycles}
+
+For $h\ge1$ and $n\ge2h+2$ the \emph{power} $C_n^h$ of the cycle has the vertex set $\Z_n$, and $x$ is adjacent to $x\pm1,x\pm2,\dots,x\pm h$. If $m$ divides $n$,
+then every vertex has a residue modulo $m$, and among $m$ consecutive vertices each residue occurs once.
+
+\begin{lemma}\label{lem:residues}
+Let $F=C_n^h$ and $G=\co F$, and let $x$ be a vertex. If $m$ divides $n$ and $2h+1$, then each residue modulo $m$ occurs exactly $(2h+1)/m$ times in
+$N_F[x]$ and exactly $(n-2h-1)/m$ times in $N_G(x)$. If $m$ divides $n$ and $h$, then each residue modulo $m$ occurs exactly $2h/m$ times in $N_F(x)$ and
+exactly $(n-2h)/m$ times in $N_G[x]$.
+\end{lemma}
+
+\begin{proof}
+The set $N_F[x]$ consists of $2h+1$ consecutive vertices, and $N_F(x)$ of two sets of $h$ consecutive vertices. Among all vertices each residue occurs
+$n/m$ times. The set $N_G(x)$ contains the vertices outside of $N_F[x]$, and $N_G[x]$ those outside of $N_F(x)$.
+\end{proof}
+
+We get functions from vectors. Let $y=(y_0,\dots,y_{m-1})$ be a vector with entries in $\{-1,1,2\}$. We call $y$ \emph{good} if at least one entry is $2$ and
+the $m$ cyclic shifts of $y$ are different. If the vertices of a graph have residues modulo $m$, let $f_y$ be the function that has the value $y_i$ at all vertices
+with the residue $i$.
+
+\begin{lemma}\label{lem:families}
+Let every vertex of a graph $G$ have a residue modulo $m$ such that every closed neighborhood contains each residue exactly $r$ times, where $r\ge1$ divides
+$k$. Suppose that there are $r$ good vectors of length $m$, none of them a cyclic shift of another one, and that the entries of each of them add up to $k/r$. Then
+$\dR(G)=rm=\delta(G)+1$. If the assumption holds for the open neighborhoods, then $\dT(G)=rm=\delta(G)$.
+\end{lemma}
+
+\begin{proof}
+Let $y$ run through the $rm$ cyclic shifts of the $r$ vectors. The functions $f_y$ are different. Each of them has the sum $r\cdot k/r=k$ on every
+neighborhood, and every neighborhood contains a vertex with value $2$. The shifts of one vector add up to $k/r$ at every vertex, so all functions
+together add up to $k$. So they form a family with $rm$ members. Since the neighborhoods have $rm$ elements, there is no larger one by \eqref{eq:upper}.
+\end{proof}
+
+\begin{lemma}\label{lem:vectors}
+Let $a\in\{1,2\}$ and $1\le c\le m-a-1$. Arrange $m$ places in a circle, and consider the vectors with the entry $2$ at $a$ consecutive places, the entry $-1$ at $c$
+places and the entry $1$ at the other $m-a-c$ places. They are good, and their entries add up to $m+a-2c$. Up to cyclic shifts there are
+$\binom{m-a}{c}\ge m-a$ of them.
+\end{lemma}
+
+\begin{proof}
+The sum is $2a-c+(m-a-c)$. Exactly one cyclic shift of such a vector has the entries $2$ at the first $a$ places. So the $m$ shifts are different, and up to shifts
+the vectors correspond to the choices of $c$ places among the last $m-a$ ones.
+\end{proof}
+
+\begin{theorem}\label{thm:cycles}
+Let $k\ge3$ be no power of $2$, and let $w\ge3$ be its largest odd divisor. Take $m_1$, $m_2$, $h$ and $n$ from Table~\ref{tab:cycles}, and let $F=C_n^h$. Then
+$\dR(F)=2h+1$ and $\dR(\co F)=n-2h$, and the sum is $n+1$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccccccc}
+\toprule
+$k$ & $m_1$ & $h$ & $m_2$ & $n$ & $r_1$ & $r_2$ & sums\\
+\midrule
+odd & $k^2+k-1$ & $(k^2-1)(k+1)/2$ & $k+1$ & $m_1m_2$ & $k$ & $k$ & $1$, $1$\\
+$\equiv2\pmod4$ & $w+2$ & $(wm_1-1)/2$ & $h$ & $m_1h$ & $w$ & $w$ & $2$, $2$\\
+$\equiv0\pmod4$ & $k/2+1$ & $(wm_1-1)/2$ & $h$ & $2m_1h$ & $w$ & $k$ & $k/w$, $1$\\
+\bottomrule
+\end{tabular}
+\caption{Powers $C_n^h$ of cycles that refute (A). The column of sums contains $k/r_1$ and $k/r_2$. The first cases are $k=3$ with $n=44$, $k=6$ with $n=35$ and
+$k=12$ with $n=140$.}
+\label{tab:cycles}
+\end{table}
+
+\begin{proof}
+In the first row $2h+1=(k^2-1)(k+1)+1=km_1$, and $m_2$ divides $h$ because $k^2-1$ is even. In the other rows $m_1$ is odd, so $h$ is an integer with $2h+1=wm_1$. So in
+each row $m_1$ divides $n$ and $2h+1$, and $m_2$ divides $n$ and $h$. Moreover $(2h+1)/m_1=r_1$, and $(n-2h)/m_2=r_2$, because in the three rows this number is
+$m_1-(k^2-1)$, $m_1-2$ and $2m_1-2$. By Lemma~\ref{lem:residues} every closed neighborhood of $F$ contains each residue modulo $m_1$ exactly $r_1$ times, and every
+closed neighborhood of $\co F$ contains each residue modulo $m_2$ exactly $r_2$ times. By Lemma~\ref{lem:families} it is enough to find $r_i$ good vectors of length
+$m_i$ with the sum $k/r_i$ for $i=1,2$, which are not cyclic shifts of each other. We use Lemma~\ref{lem:vectors}.
+
+\emph{First row.} The number $m_1$ is odd, and with $a=2$ and $c=(m_1+1)/2$ we get at least $m_1-2\ge k$ vectors of length $m_1$ with the sum $1$. The number $m_2$ is
+even, and with $a=1$ and $c=m_2/2$ we get at least $m_2-1=k$ vectors of length $m_2$ with the sum $1$.
+
+\emph{Second row.} Since $2h=w^2+2w-1\equiv2\pmod4$, both $m_1$ and $m_2=h$ are odd, and both are at least $w+2$. With $a=1$ and $c=(m_i-1)/2$ we get at least
+$m_i-1\ge w$ vectors of length $m_i$ with the sum $2$.
+
+\emph{Third row.} Here $k\ge12$. With $a=1$ and $c=k/4+1-k/(2w)$ we get at least $m_1-1=k/2\ge w$ vectors of length $m_1$ with the sum $k/w$. For the length $m_2=h$ choose
+$a\in\{1,2\}$ such that $h+a$ is odd, and let $c=(h+a-1)/2$. Then the sum is $1$. Since $2h=wm_1-1\ge3k/2+2$, we have $h\ge10$ and $2h>k$. So $2\le c\le h-a-2$, and
+the number of vectors is $\binom{h-a}{c}\ge\binom{h-a}{2}\ge\binom{h-2}{2}>2h>k$.
+\end{proof}
+
+In Table~\ref{tab:cycles} the numbers $2h+1=r_1m_1$ and $n-2h=r_2m_2$ are at least $k$, so the minimum degrees satisfy the condition in (A). Hence (A) is false for every
+$k\ge3$ that is no power of $2$.
+
+For $k=6$ we have $h=7$ and $n=35$. A closed neighborhood in $C_{35}^7$ consists of $15$ consecutive vertices and contains each residue modulo $5$ three times. In
+the complement a closed neighborhood contains each residue modulo $7$ three times. The cyclic shifts of
+\[
+\begin{gathered}
+  (2,1,1,-1,-1),\quad(2,1,-1,1,-1),\quad(2,1,-1,-1,1)\qquad\text{and}\\
+  (2,1,1,1,-1,-1,-1),\quad(2,1,1,-1,1,-1,-1),\quad(2,1,1,-1,-1,1,-1)
+\end{gathered}
+\]
+give $15+21=36$ functions. The same graph refutes (A) for $k=12$ too: take vectors with the sum $4$, for example $(2,-1,1,1,1)$, $(2,1,-1,1,1)$, $(2,1,1,-1,1)$ and
+$(2,-1,-1,1,1,1,1)$, $(2,-1,1,-1,1,1,1)$, $(2,-1,1,1,-1,1,1)$. So the orders in the table are not always the smallest possible ones.
+
+Now we come to (B). For even $N\ge4$ let $B_N$ be the complement of $C_n^h$ with $n=N(N-1)$ and $h=N(N-2)/2$. In other words, the neighbors of $x$ in $B_N$ are the $N-1$
+vertices $x+h+1,x+h+2,\dots,x+h+N-1$. Since $2h+1=(N-1)^2$, Lemma~\ref{lem:residues} can be used with $m=N-1$ and with $m=N$: every open neighborhood of $B_N$
+contains each residue modulo $N-1$ exactly once, and every closed neighborhood contains each residue modulo $N$ exactly once.
+
+\begin{theorem}\label{thm:total}
+Let $k\ge2$. If $k$ is even, let $G=B_{k+2}$. Then $\dT(G)=k+1$ and $\dT(\co G)=k(k+2)$. If $k$ is odd, let $G$ be the disjoint union of $B_{k+1}$ and a complete graph
+$K_{k+1}$. Then $\dT(G)=k$ and $\dT(\co G)=k(k+1)$. In both cases the sum is $n-1$.
+\end{theorem}
+
+\begin{proof}
+Let $k$ be even and $N=k+2$. The vector $(2,-1,1,\dots,1)$ of length $N-1$ is good and has the sum $N-2=k$. So $\dT(G)=N-1$ by Lemma~\ref{lem:families} with $r=1$. The
+open neighborhoods of $\co G=C_n^h$ contain each residue modulo $N$ exactly $2h/N=k$ times. Lemma~\ref{lem:vectors} with $a=1$ and $c=N/2$ gives at least $N-1\ge k$
+vectors of length $N$ with the sum $1$. So $\dT(\co G)=kN$, and $k+1+kN=(N-1)N-1=n-1$.
+
+Let $k$ be odd and $N=k+1$. The vector $(2,2,-1,1,\dots,1)$ of length $N-1=k$ is good and has the sum $k$. Take the $k$ functions from its cyclic shifts on $B_N$, and
+let all of them have the value $1$ on $K_N$. They have the sum $k$ on every open neighborhood, and they form a family as in the proof of Lemma~\ref{lem:families}. As $G$
+is regular of degree $k$, we have $\dT(G)=k$. Now give the vertices of $K_N$ the residues $0,1,\dots,N-1$ modulo $N$. Then every closed neighborhood of $G$ contains each
+residue modulo $N$ exactly once, and among all $n=N^2$ vertices each residue occurs $N$ times. So the open neighborhoods of $\co G$ contain each residue $N-1=k$
+times, and $\dT(\co G)=kN$ as before. Here $k+kN=N^2-1=n-1$.
+\end{proof}
+
+The minimum degrees are at least $k$ in all cases, so (B) is false for every $k\ge2$. For $k=2$ the graph $B_4$ has $12$ vertices, and $x$ is adjacent to $x+5$, $x+6$ and
+$x+7$. We get $3+8=11>10=n-2$ with the shifts of $(2,-1,1)$ for $B_4$ and of $(2,1,-1,-1)$ and $(2,-1,1,-1)$ for the complement.
+
+\section{Powers of two}
+
+\begin{theorem}\label{thm:powers}
+Let $k=2^e$ with $e\ge1$, and let $G$ be a graph with $n$ vertices, $\delta(G)\ge k-1$ and $\delta(\co G)\ge k-1$. Then $\dR(G)+\dR(\co G)\le n$.
+\end{theorem}
+
+For $k=2$ this is due to Volkmann \cite[Theorem 68]{S1}. The proof has two steps, and the first one works for all even $k$. Condition (ii) is not used, so
+the theorem is also true for the weak numbers of graphs.
+
+\begin{lemma}\label{lem:parity}
+Let $k$ be even, and let $G$ be a graph with $n$ vertices, $\delta(G),\delta(\co G)\ge k-1$ and $\dR(G)+\dR(\co G)=n+1$. Then $G$ is regular. If $\delta$ is
+its degree, then $p=\delta+1$ and $q=n-\delta$ are at least $k$, and both divide $kn/2$. If $p$ is even, then $n$ is even.
+\end{lemma}
+
+\begin{proof}
+Let $\Delta$ be the maximum degree of $G$. By \eqref{eq:upper} we have $n+1\le(\delta(G)+1)+(n-\Delta)$. So $G$ is regular, $\dR(G)=p$ and $\dR(\co G)=q$, and
+$p,q\ge k$ because $\co G$ has the degree $q-1$. Since $n(p-1)$ is even, $n$ is even if $p$ is even.
+
+Let $f$ be one of the functions in a family for $\dR(G)$ with $p$ members. The argument for \eqref{eq:upper} now has equality at every vertex $v$. So $f$ has the
+sum exactly $k$ on every closed neighborhood. Let $s$ be the sum of all values of $f$. Every vertex lies in $p$ closed neighborhoods, so $ps=kn$. We show that $s$ is
+even. For odd $p$ this is clear, since $k$ is even. Let $p$ be even, and let $X$ be the set of the vertices with value $2$. The sum of $f$ on $N_G[v]$ is even, so
+the number of odd values there is even, and since $|N_G[v]|=p$ is even, $|N_G[v]\cap X|$ is even too. Hence every vertex of $X$ has an odd number of neighbors in
+$X$. The number of vertices of odd degree in a graph is even, so $|X|$ is even. As $n$ is even, the number $n-|X|$ of odd values is even, and so is $s$.
+
+Thus $p$ divides $kn/2$. The assumptions are symmetric in $G$ and $\co G$, so $q$ divides $kn/2$ as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:powers}]
+Suppose that the sum is larger than $n$. Then it is $n+1$ by \eqref{eq:upper}. Take $p$ and $q$ as in the lemma. Since $n=p+q-1$, the number $p$ divides $2^{e-1}(q-1)$, and $q$ divides $2^{e-1}(p-1)$. If both
+are odd, then $p$ divides $q-1$ and $q$ divides $p-1$, which is impossible because $p,q\ge2$. If $p$ is even, then $n$ is even and $q=n+1-p$ is odd. So exactly one
+of the two is even, and by symmetry we may assume that it is $p$. Then $q$ divides $p-1$, and we write $p=qt+1$ with $t\ge1$. Let $h$ be the greatest common
+divisor of $p$ and $q-1$. Then $p/h$ divides $2^{e-1}$, and $h$ divides $p-(q-1)t=t+1$. So
+\[
+  qt<p\le2^{e-1}h\le2^{e-1}(t+1)\le2^et=kt .
+\]
+This gives $q<k$, a contradiction.
+\end{proof}
+
+\section{Small graphs}\label{sec:small}
+
+By Theorem~\ref{thm:main}, \cite{W} and Remark~\ref{rem:weak} no case of the four conjectures is open. We do not know the smallest counterexamples for every $k$. Suppose that a graph $G$ violates (A) for
+some $k$. Then $G$ is regular of some degree $\delta$, and $p=\delta+1$ and $q=n-\delta$ divide $kn$, and even $kn/2$ if $k$ is even. We may assume that $p\le q$.
+For $k=3$ this leaves only the pairs $(n,\delta)=(5,2)$, $(8,2)$, $(10,4)$, $(12,3)$, $(20,5)$, $(35,14)$ and $(44,11)$, and for $k=6$ only the last three. The search
+below excludes the first four. So the smallest counterexample has $20$, $35$ or $44$ vertices for $k=3$, and $20$ or $35$ vertices for $k=6$.
+
+\begin{question}
+Let $k=3$ or $k=6$. Is there a regular graph $G$ of degree $5$ with $20$ vertices and $\dR(G)+\dR(\co G)=21$?
+\end{question}
+
+For (B) the numbers $\delta$ and $n-1-\delta$ have to divide $kn$ by the same argument. We went through all regular graphs with at most $12$ vertices for which these
+conditions hold. None of them violates (A), so $13$ is the smallest order of a counterexample to (A) for any $k$.
+Up to complements exactly two of them violate (B). Both have $12$ vertices, and $k=2$. One is $B_4$, which is also known as a M\"obius
+ladder. The other one is the graph of the truncated tetrahedron. Its vertices are the ordered pairs $(i,j)$ of different numbers in $\{1,2,3,4\}$, and $(i,j)$ is adjacent to
+$(j,i)$ and to all $(i,l)$ with $l\ne j$. Here every closed neighborhood contains each number exactly once as a second coordinate. Every open neighborhood contains exactly one pair from
+each of the three perfect matchings of the complete graph on $\{1,2,3,4\}$. So these take the place of the residues modulo $4$ and modulo $3$.
+
+\subsection*{Programs}
+Two programs in Python accompany this paper as ancillary files. They need no other packages and use only whole numbers. The program \file{verify.py} builds the
+graphs and families in this paper for small $k$ and tests every condition from the definitions. It also tests the digraphs in \cite{W}. The file \file{counterexamples.json} lists the
+smallest examples. The program \file{second\_check.py} shares no code with the first one. It tests the same theorems in another way and does the search for small
+graphs. The lists of these graphs in \file{regular\_graphs.json} were made with the program \file{geng} \cite{MP}. Only the statements on small graphs in this
+section rest on a computer.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility
+for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{S1}
+M. Chellali, N. Jafari Rad, S. M. Sheikholeslami, and L. Volkmann, The Roman domatic problem in graphs and digraphs: a survey,
+\emph{Discuss. Math. Graph Theory} \textbf{42} (2022), 861-891. \href{https://doi.org/10.7151/dmgt.2313}{doi:10.7151/dmgt.2313}.
+
+\bibitem{S2}
+M. Chellali, N. Jafari Rad, S. M. Sheikholeslami, and L. Volkmann, The Roman domatic problem in graphs and digraphs II: a survey,
+\emph{Discuss. Math. Graph Theory} \textbf{46} (2026), 527-554. \href{https://doi.org/10.7151/dmgt.2616}{doi:10.7151/dmgt.2616}.
+
+\bibitem{KVW}
+A. M. C. A. Koster, L. Volkmann, and M. Wehrmann, Signed total Roman domination and domatic numbers: degree three and complete multipartite
+graphs, preprint, version 2, 5 December 2026. \href{https://arxiv.org/abs/2606.27175v2}{arXiv:2606.27175v2}.
+
+\bibitem{Lyle}
+J. Lyle, Regular graphs with large Italian domatic number, \emph{Commun. Comb. Optim.} \textbf{7} (2022), 257-271.
+\href{https://doi.org/10.22049/CCO.2021.27092.1194}{doi:10.22049/CCO.2021.27092.1194}.
+
+\bibitem{MP}
+B. D. McKay and A. Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} \textbf{60} (2014), 94-112.
+\href{https://doi.org/10.1016/j.jsc.2013.09.003}{doi:10.1016/j.jsc.2013.09.003}.
+
+\bibitem{SV}
+S. M. Sheikholeslami and L. Volkmann, The signed Roman domatic number of a graph, \emph{Ann. Math. Inform.} \textbf{40} (2012), 105-112.
+
+\bibitem{V15}
+L. Volkmann, The signed Roman $k$-domatic number of a graph, \emph{Discrete Appl. Math.} \textbf{180} (2015), 150-157.
+\href{https://doi.org/10.1016/j.dam.2014.07.030}{doi:10.1016/j.dam.2014.07.030}.
+
+\bibitem{V16}
+L. Volkmann, The signed Roman $k$-domatic number of digraphs, \emph{Australas. J. Combin.} \textbf{64} (2016), 444-457.
+\url{https://ajc.maths.uq.edu.au/pdf/64/ajc_v64_p444.pdf}.
+
+\bibitem{V17}
+L. Volkmann, The signed total Roman $k$-domatic number of a graph, \emph{Discuss. Math. Graph Theory} \textbf{37} (2017), 1027-1038.
+\href{https://doi.org/10.7151/dmgt.1970}{doi:10.7151/dmgt.1970}.
+
+\bibitem{V24}
+L. Volkmann, Weak signed Roman $k$-domatic number of a digraph, \emph{Commun. Comb. Optim.} \textbf{11} (2026), 449-464, published online in
+August 2024. \href{https://doi.org/10.22049/cco.2024.29074.1834}{doi:10.22049/cco.2024.29074.1834}.
+
+\bibitem{W}
+X. Wang, Disproving Volkmann's Nordhaus-Gaddum conjecture for the signed Roman $k$-domatic number of regular digraphs for all $k\ge2$, manuscript, published on
+2 December 2026 at \url{https://github.com/vexpaer/justsomepaper/tree/main/papers/volkmann-srk-domatic-disproof}.
+
+\end{thebibliography}
+
+\end{document}

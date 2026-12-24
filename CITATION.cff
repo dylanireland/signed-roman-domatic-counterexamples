@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use these counterexamples, please cite this repository."
+title: "Counterexamples to conjectures of Volkmann on signed Roman k-domatic numbers"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  L. Volkmann stated four conjectures on the signed Roman k-domatic numbers of a graph or regular digraph
+  and of its complement (2015, 2016, 2017 and 2024). This repository has a paper that settles two of them. For
+  k at least 3 the conjecture of 2015 is true if and only if k is a power of 2. The conjecture of 2017 on open
+  neighborhoods is false for every k. The conjecture of 2016 was disproved before by X. Wang, and his digraphs
+  also refute the one of 2024. One graph with 13 vertices is a counterexample to all four. Two programs check
+  the counterexamples. Not peer reviewed. The programs are under the MIT License. The paper, the text and the
+  data are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - signed Roman domination
+  - domatic number
+  - Nordhaus-Gaddum inequality
+  - counterexample
